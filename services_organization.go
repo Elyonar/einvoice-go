@@ -59,6 +59,14 @@ type CreateSubOrganizationBody struct {
 	// and `-`. It is unique among the parent's sub-organisations and never changed; the same
 	// reference with the same name answers the business already made.
 	ExternalReference *string `json:"externalReference,omitempty"`
+
+	// FirstPerson is the new business's first person, invited to it as an admin. Only for a
+	// white-label brand owner's key.
+	FirstPerson *FirstPersonDto `json:"firstPerson,omitempty"`
+
+	// TaxID is the business's tax number, checked as the tax number check does it. Only for a
+	// white-label brand owner's key.
+	TaxID *string `json:"taxId,omitempty"`
 }
 
 // SubOrganizationTaxConnectionsQuery is the query of TaxConnection.ListForSubOrganizations: the

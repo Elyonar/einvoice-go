@@ -12,10 +12,10 @@
 #   EINVOICE_JS_TOKEN=<token>          a GitHub token that may read einvoice-js while it is private (CI: a secret)
 set -eu
 
-# einvoice-js b349066 (21 Nov 2026: managed onboarding by key, and the reads the API opened since
-# 0.9.2; to be released as 0.9.3): snapshot of the 151 API-key operations, the webhook vectors and
-# the generator with the Go emitter.
-EINVOICE_JS_REF="${EINVOICE_JS_REF:-b349066ca08a84d092d0b9be63eabeeb97431f92}"
+# einvoice-js d3e637a (8 Dec 2026: the buyer confirmations for RC numbers and foreign tax ids, R262,
+# and the white-label brand operations listed as excluded; to be released as 0.9.5): snapshot of the
+# 158 API-key operations, the webhook vectors and the generator with the Go emitter.
+EINVOICE_JS_REF="${EINVOICE_JS_REF:-d3e637ade077b571eec7b7086f6431227faf5bb1}"
 EINVOICE_JS_REPO="${EINVOICE_JS_REPO:-https://github.com/Elyonar/einvoice-js.git}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 CHECK=""

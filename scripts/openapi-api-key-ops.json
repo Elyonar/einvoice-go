@@ -2,7 +2,7 @@
   "source": "https://g.useyona.com/docs/openapi.json",
   "title": "Yona API",
   "version": "1.0",
-  "count": 151,
+  "count": 158,
   "operations": [
     {
       "method": "POST",
@@ -1036,6 +1036,398 @@
                   },
                   "data": {
                     "$ref": "#/components/schemas/billing.OrganizationCreditCostsDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/b/v1/brand/businesses",
+      "operationId": "listBrandBusinesses",
+      "tags": [
+        "BrandGrants",
+        "brand"
+      ],
+      "principals": [
+        "user",
+        "api_key"
+      ],
+      "capabilities": [
+        "brand.businesses.read"
+      ],
+      "summary": "List the businesses of a white-label brand",
+      "description": "`brand.businesses.read`, a user or an API key. Every business of the caller with the plan the caller granted it (`none` before the first grant), never a price. Only an organization that owns an active white-label brand has this API; every other caller is answered 404 RES001. A business is reachable only as one of the caller’s own sub-organizations (created with `POST /a/v1/organizations` and a key holding `organization.children.create`).",
+      "parameters": [],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "meta",
+                  "data"
+                ],
+                "properties": {
+                  "meta": {
+                    "$ref": "#/components/schemas/billing.ApiSuccessMetaDto"
+                  },
+                  "data": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/billing.BrandBusinessDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/b/v1/brand/businesses/{organizationId}",
+      "operationId": "getBrandBusiness",
+      "tags": [
+        "BrandGrants",
+        "brand"
+      ],
+      "principals": [
+        "user",
+        "api_key"
+      ],
+      "capabilities": [
+        "brand.businesses.read"
+      ],
+      "summary": "Get one business of a white-label brand",
+      "description": "`brand.businesses.read`, a user or an API key. The business’s grant: `none`, `active` (with its plan), `suspended` or `released`. Only an organization that owns an active white-label brand has this API; every other caller is answered 404 RES001. A business is reachable only as one of the caller’s own sub-organizations (created with `POST /a/v1/organizations` and a key holding `organization.children.create`).",
+      "parameters": [
+        {
+          "name": "organizationId",
+          "required": true,
+          "in": "path",
+          "description": "The business, one of the caller’s own sub-organizations.",
+          "schema": {
+            "format": "uuid",
+            "example": "3f6b2c1e-8a4d-4e7b-9c2a-5d1e7f0a9b34",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "meta",
+                  "data"
+                ],
+                "properties": {
+                  "meta": {
+                    "$ref": "#/components/schemas/billing.ApiSuccessMetaDto"
+                  },
+                  "data": {
+                    "$ref": "#/components/schemas/billing.BrandBusinessDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/b/v1/brand/businesses/{organizationId}/plan",
+      "operationId": "setBrandBusinessPlan",
+      "tags": [
+        "BrandGrants",
+        "brand"
+      ],
+      "principals": [
+        "user",
+        "api_key"
+      ],
+      "capabilities": [
+        "brand.businesses.manage"
+      ],
+      "summary": "Set the plan of a business of a white-label brand",
+      "description": "`brand.businesses.manage`, a live key or session. Grants a public Direct plan, or one of the caller’s own active plans, to the business with no checkout: the business’s plan is paid by the caller, its own cancel and resume are refused, and no price is shown to it. The same plan again changes nothing; another plan replaces the current one at once. A suspended business can be granted again, a released one cannot. Only an organization that owns an active white-label brand has this API; every other caller is answered 404 RES001. A business is reachable only as one of the caller’s own sub-organizations (created with `POST /a/v1/organizations` and a key holding `organization.children.create`).",
+      "parameters": [
+        {
+          "name": "organizationId",
+          "required": true,
+          "in": "path",
+          "description": "The business, one of the caller’s own sub-organizations.",
+          "schema": {
+            "format": "uuid",
+            "example": "3f6b2c1e-8a4d-4e7b-9c2a-5d1e7f0a9b34",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/billing.SetBrandPlanDto"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "meta",
+                  "data"
+                ],
+                "properties": {
+                  "meta": {
+                    "$ref": "#/components/schemas/billing.ApiSuccessMetaDto"
+                  },
+                  "data": {
+                    "$ref": "#/components/schemas/billing.BrandBusinessDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/b/v1/brand/businesses/{organizationId}/release",
+      "operationId": "releaseBrandBusiness",
+      "tags": [
+        "BrandGrants",
+        "brand"
+      ],
+      "principals": [
+        "user",
+        "api_key"
+      ],
+      "capabilities": [
+        "brand.businesses.manage"
+      ],
+      "summary": "Release a business of a white-label brand",
+      "description": "`brand.businesses.manage`, a live key or session. Ends the business’s plan for good: it has no plan, and the caller cannot grant it one again. Only an organization that owns an active white-label brand has this API; every other caller is answered 404 RES001. A business is reachable only as one of the caller’s own sub-organizations (created with `POST /a/v1/organizations` and a key holding `organization.children.create`).",
+      "parameters": [
+        {
+          "name": "organizationId",
+          "required": true,
+          "in": "path",
+          "description": "The business, one of the caller’s own sub-organizations.",
+          "schema": {
+            "format": "uuid",
+            "example": "3f6b2c1e-8a4d-4e7b-9c2a-5d1e7f0a9b34",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "meta",
+                  "data"
+                ],
+                "properties": {
+                  "meta": {
+                    "$ref": "#/components/schemas/billing.ApiSuccessMetaDto"
+                  },
+                  "data": {
+                    "$ref": "#/components/schemas/billing.BrandBusinessDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/b/v1/brand/businesses/{organizationId}/suspend",
+      "operationId": "suspendBrandBusiness",
+      "tags": [
+        "BrandGrants",
+        "brand"
+      ],
+      "principals": [
+        "user",
+        "api_key"
+      ],
+      "capabilities": [
+        "brand.businesses.manage"
+      ],
+      "summary": "Suspend the plan of a business of a white-label brand",
+      "description": "`brand.businesses.manage`, a live key or session. Ends the business’s plan at once: it keeps its records and payments and has no plan until the caller grants one again. Only an organization that owns an active white-label brand has this API; every other caller is answered 404 RES001. A business is reachable only as one of the caller’s own sub-organizations (created with `POST /a/v1/organizations` and a key holding `organization.children.create`).",
+      "parameters": [
+        {
+          "name": "organizationId",
+          "required": true,
+          "in": "path",
+          "description": "The business, one of the caller’s own sub-organizations.",
+          "schema": {
+            "format": "uuid",
+            "example": "3f6b2c1e-8a4d-4e7b-9c2a-5d1e7f0a9b34",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "meta",
+                  "data"
+                ],
+                "properties": {
+                  "meta": {
+                    "$ref": "#/components/schemas/billing.ApiSuccessMetaDto"
+                  },
+                  "data": {
+                    "$ref": "#/components/schemas/billing.BrandBusinessDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/b/v1/brand/plans",
+      "operationId": "listBrandPlans",
+      "tags": [
+        "BrandGrants",
+        "brand"
+      ],
+      "principals": [
+        "user",
+        "api_key"
+      ],
+      "capabilities": [
+        "brand.businesses.read"
+      ],
+      "summary": "List the plans a white-label brand may give its businesses",
+      "description": "`brand.businesses.read`, a user or an API key. The set the plan write accepts: the public Direct plans in the catalogue’s order (`kind: yona`), then the caller’s own active plans, listed and private, by name (`kind: brand`, with their visibility). A code and a name, never a price. Only an organization that owns an active white-label brand has this API; every other caller is answered 404 RES001. A business is reachable only as one of the caller’s own sub-organizations (created with `POST /a/v1/organizations` and a key holding `organization.children.create`).",
+      "parameters": [],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "meta",
+                  "data"
+                ],
+                "properties": {
+                  "meta": {
+                    "$ref": "#/components/schemas/billing.ApiSuccessMetaDto"
+                  },
+                  "data": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/billing.BrandGrantablePlanDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/b/v1/brand/usage",
+      "operationId": "getBrandUsage",
+      "tags": [
+        "BrandGrants",
+        "brand"
+      ],
+      "principals": [
+        "user",
+        "api_key"
+      ],
+      "capabilities": [
+        "brand.businesses.read"
+      ],
+      "summary": "Get the usage report of a white-label brand",
+      "description": "`brand.businesses.read`, a user or an API key. For each business, the whole UTC days in `[from, to)` it held each plan (named as it is today) (a day counts for every plan held in it), its active days, and the totals; `to` is capped at now; at most 366 days. Days, never money. Only an organization that owns an active white-label brand has this API; every other caller is answered 404 RES001. A business is reachable only as one of the caller’s own sub-organizations (created with `POST /a/v1/organizations` and a key holding `organization.children.create`).",
+      "parameters": [
+        {
+          "name": "from",
+          "required": true,
+          "in": "query",
+          "description": "The start of the window, an ISO 8601 instant; the report counts whole UTC days from it.",
+          "schema": {
+            "example": "2026-12-01T00:00:00Z",
+            "type": "string"
+          }
+        },
+        {
+          "name": "to",
+          "required": true,
+          "in": "query",
+          "description": "The end of the window, an ISO 8601 instant after `from` and at most 366 days later; a later instant than now counts as now.",
+          "schema": {
+            "example": "2027-01-01T00:00:00Z",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "meta",
+                  "data"
+                ],
+                "properties": {
+                  "meta": {
+                    "$ref": "#/components/schemas/billing.ApiSuccessMetaDto"
+                  },
+                  "data": {
+                    "$ref": "#/components/schemas/billing.BrandUsageReportDto"
                   }
                 }
               }
@@ -6433,7 +6825,7 @@
         "invoice.create"
       ],
       "summary": "Create a draft invoice",
-      "description": "Requires `invoice.create`; charged as one invoice creation. Creates a draft (`status: draft`); the number is allocated from the series when `invoiceNumber` is omitted. Send an `Idempotency-Key` to make a retry safe: a repeated key answers the first result with `Idempotent-Replayed: true`. The `ETag` header carries the invoice `version`.",
+      "description": "Requires `invoice.create`; charged as one invoice creation. Creates a draft (`status: draft`); the number is allocated from the series when `invoiceNumber` is omitted. Send an `Idempotency-Key` to make a retry safe: a repeated key answers the first result with `Idempotent-Replayed: true`. A line or item that sends an HS or service code and no category takes the tax authority’s own description of that exact code from its list; a code that is not on that list as written is refused with 422 `VAL001` naming the code (and the list’s own spelling of it, when the list has one). The `ETag` header carries the invoice `version`.",
       "parameters": [
         {
           "name": "Idempotency-Key",
@@ -6631,7 +7023,7 @@
         "invoice.update_draft"
       ],
       "summary": "Update a draft invoice",
-      "description": "Requires `invoice.update_draft`. Drafts only (409 `BIZ201` otherwise). An absent field is unchanged; `null` clears an optional one; `lineItems` replaces every line. `If-Match: \"<version>\"` is optional; a stale version answers 409 `RES003`. The `ETag` header carries the invoice `version`.",
+      "description": "Requires `invoice.update_draft`. Drafts only (409 `BIZ201` otherwise). An absent field is unchanged; `null` clears an optional one; `lineItems` replaces every line. `If-Match: \"<version>\"` is optional; a stale version answers 409 `RES003`. A line or item that sends an HS or service code and no category takes the tax authority’s own description of that exact code from its list; a code that is not on that list as written is refused with 422 `VAL001` naming the code (and the list’s own spelling of it, when the list has one). The `ETag` header carries the invoice `version`.",
       "parameters": [
         {
           "name": "id",
@@ -6946,7 +7338,7 @@
         "invoice.submit"
       ],
       "summary": "Issue a debit note against a registered invoice",
-      "description": "Requires `invoice.create` and `invoice.submit`. Adds lines to a registered invoice as a debit note and submits it; the charge is held and captured when it registers (released if the tax authority rejects it). Accepts an `Idempotency-Key`. With `preview: true` nothing is written or charged and the answer is 200 with the preview.",
+      "description": "Requires `invoice.create` and `invoice.submit`. Adds lines to a registered invoice as a debit note and submits it; the charge is held and captured when it registers (released if the tax authority rejects it). Accepts an `Idempotency-Key`. With `preview: true` nothing is written or charged and the answer is 200 with the preview. A line or item that sends an HS or service code and no category takes the tax authority’s own description of that exact code from its list; a code that is not on that list as written is refused with 422 `VAL001` naming the code (and the list’s own spelling of it, when the list has one).",
       "parameters": [
         {
           "name": "id",
@@ -8211,7 +8603,7 @@
         "invoice.submit"
       ],
       "summary": "Create an invoice and submit it",
-      "description": "Requires `invoice.create` and `invoice.submit`. Creates the invoice as `POST /invoices` does, then submits it. When the submit is refused the draft is kept and `submitRefusal` says why. Accepts an `Idempotency-Key`.",
+      "description": "Requires `invoice.create` and `invoice.submit`. Creates the invoice as `POST /invoices` does, then submits it. When the submit is refused the draft is kept and `submitRefusal` says why. Accepts an `Idempotency-Key`. A line or item that sends an HS or service code and no category takes the tax authority’s own description of that exact code from its list; a code that is not on that list as written is refused with 422 `VAL001` naming the code (and the list’s own spelling of it, when the list has one). That refusal comes before anything is created or charged.",
       "parameters": [
         {
           "name": "Idempotency-Key",
@@ -9130,7 +9522,7 @@
         "invoice.validate"
       ],
       "summary": "Validate an invoice with the tax authority (dry run)",
-      "description": "`invoice.validate`; charged per call before the tax authority gateway is asked, refunded when it could not answer. Answers 200 whether the document is valid or not: the verdict is the answer. Nothing is stored. An unsaved invoice body is checked by exactly the rules create checks it by, so a body this refuses, create refuses too.",
+      "description": "`invoice.validate`; charged per call before the tax authority gateway is asked, refunded when it could not answer. Answers 200 whether the document is valid or not: the verdict is the answer. Nothing is stored. An unsaved invoice body is checked by exactly the rules create checks it by, so a body this refuses, create refuses too. A line or item that sends an HS or service code and no category takes the tax authority’s own description of that exact code from its list; a code that is not on that list as written is refused with 422 `VAL001` naming the code (and the list’s own spelling of it, when the list has one).",
       "parameters": [
         {
           "name": "Idempotency-Key",
@@ -9683,7 +10075,7 @@
         "item.create"
       ],
       "summary": "Save an item",
-      "description": "`item.create`; charged per item before it is saved (refunded if the save fails). A goods item needs an `hsnCode`, a service item a `serviceCode`; `productCategory` is required; `taxCategory` is a code-list id of the organisation’s jurisdiction (a line alias is stored resolved); `sku`, when sent, is unique among the organisation’s non-archived items. Emits the `invoice.item.created` event.",
+      "description": "`item.create`; charged per item before it is saved (refunded if the save fails). A goods item needs an `hsnCode`, a service item a `serviceCode`; `productCategory` is the code’s description; `taxCategory` is a code-list id of the organisation’s jurisdiction (a line alias is stored resolved); `sku`, when sent, is unique among the organisation’s non-archived items. Emits the `invoice.item.created` event. A line or item that sends an HS or service code and no category takes the tax authority’s own description of that exact code from its list; a code that is not on that list as written is refused with 422 `VAL001` naming the code (and the list’s own spelling of it, when the list has one).",
       "parameters": [],
       "requestBody": {
         "required": true,
@@ -9861,7 +10253,7 @@
         "item.update"
       ],
       "summary": "Update a saved item",
-      "description": "`item.update`. The create fields, all optional; `itemType` is immutable; a `sku` change obeys the unique rule; an archived item is editable but not usable on a line. Lines already built from the item never change. Charged `ITEM_UPDATE` per request only when the body changes something (a no-op edit is free; refunded when the write then changes nothing). Emits the `invoice.item.updated` event.",
+      "description": "`item.update`. The create fields, all optional; `itemType` is immutable; a `sku` change obeys the unique rule; an archived item is editable but not usable on a line. Lines already built from the item never change. A new code sent without `productCategory` takes the tax authority’s own description of it, as on create (422 `VAL001` when it is not on that list). Charged `ITEM_UPDATE` per request only when the body changes something (a no-op edit is free; refunded when the write then changes nothing). Emits the `invoice.item.updated` event.",
       "parameters": [
         {
           "name": "id",
@@ -12387,6 +12779,20 @@
             "both"
           ]
         },
+        "firstPerson": {
+          "description": "The new business’s first person, invited to it as an admin; only for a brand owner’s key",
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/auth.FirstPersonDto"
+            }
+          ]
+        },
+        "taxId": {
+          "type": "string",
+          "description": "The business’s tax number, checked as the tax number check does it; only for a brand owner’s key",
+          "pattern": "^(\\d{8}-\\d{4}|\\d{10,11}|\\d{13})$",
+          "example": "1234567890"
+        },
         "externalReference": {
           "type": "string",
           "description": "Your own id for the new sub-organization, when an API key creates it: letters, digits, dot, colon, underscore or hyphen. Sending the same one again returns the organization already created.",
@@ -12416,6 +12822,35 @@
           "maximum": 30
         }
       }
+    },
+    "auth.FirstPersonDto": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Invited to the new business as its ADMIN, in the brand’s look.",
+          "format": "email",
+          "maxLength": 254,
+          "example": "ada@example.com"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The first person’s first name, for the invitation.",
+          "example": "Ada",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The first person’s last name, for the invitation.",
+          "example": "Obi",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "email"
+      ]
     },
     "auth.GroupTermsResponseDto": {
       "type": "object",
@@ -13328,7 +13763,9 @@
           "type": "string",
           "enum": [
             "monthly",
-            "yearly"
+            "yearly",
+            "quarterly",
+            "half_yearly"
           ]
         },
         "status": {
@@ -13679,7 +14116,9 @@
           "type": "string",
           "enum": [
             "monthly",
-            "yearly"
+            "yearly",
+            "quarterly",
+            "half_yearly"
           ]
         },
         "periodEnd": {
@@ -14132,6 +14571,283 @@
         "creditBalance",
         "balances",
         "plan"
+      ]
+    },
+    "billing.BrandBusinessDto": {
+      "type": "object",
+      "properties": {
+        "organizationId": {
+          "type": "string",
+          "format": "uuid",
+          "example": "3f6b2c1e-8a4d-4e7b-9c2a-5d1e7f0a9b34",
+          "description": "The business, one of the caller’s own sub-organizations."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "suspended",
+            "released",
+            "none"
+          ],
+          "example": "active",
+          "description": "The business’s grant: `none` before the caller’s first grant, `active` while it holds the plan the caller granted, `suspended` until the caller grants a plan again, `released` for good."
+        },
+        "planCode": {
+          "type": "string",
+          "nullable": true,
+          "example": "plan_growth",
+          "description": "The code of the plan the caller granted; null unless the grant is `active`."
+        },
+        "planName": {
+          "type": "string",
+          "nullable": true,
+          "example": "Growth",
+          "description": "The name of that plan as the business sees it; null when `planCode` is null."
+        },
+        "since": {
+          "type": "string",
+          "format": "date-time",
+          "nullable": true,
+          "example": "2026-12-01T09:30:00.000Z",
+          "description": "When the current plan was granted or last changed; null unless the grant is `active`."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "nullable": true,
+          "example": "2026-12-01T09:30:00.000Z",
+          "description": "When the grant last changed; null before the first grant."
+        },
+        "paidBy": {
+          "type": "string",
+          "enum": [
+            "business",
+            "brand"
+          ],
+          "nullable": true,
+          "example": "brand",
+          "description": "Who pays for the plan held now; `business` when it pays for it itself by transfer. Null without a plan."
+        },
+        "paidUntil": {
+          "type": "string",
+          "format": "date-time",
+          "nullable": true,
+          "example": null,
+          "description": "The end of the period the business paid for; null when the brand pays."
+        },
+        "renewalState": {
+          "type": "string",
+          "enum": [
+            "not_due",
+            "open",
+            "overdue"
+          ],
+          "nullable": true,
+          "example": null,
+          "description": "Where its renewal stands: `open` from the pay window’s start, `overdue` past the due date (in grace). Null when the brand pays."
+        }
+      },
+      "required": [
+        "organizationId",
+        "status",
+        "planCode",
+        "planName",
+        "since",
+        "updatedAt",
+        "paidBy",
+        "paidUntil",
+        "renewalState"
+      ]
+    },
+    "billing.BrandGrantablePlanDto": {
+      "type": "object",
+      "properties": {
+        "planCode": {
+          "type": "string",
+          "example": "plan_growth",
+          "description": "The plan’s code, as the plan write takes it."
+        },
+        "planName": {
+          "type": "string",
+          "example": "Growth",
+          "description": "The plan’s name."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "yona",
+            "brand"
+          ],
+          "example": "yona",
+          "description": "`yona`: a public Direct plan. `brand`: one of the caller’s own active plans."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "listed",
+            "private"
+          ],
+          "nullable": true,
+          "example": null,
+          "description": "For the caller’s own plan: `listed` (on the list its customers may read) or `private` (given only by the caller). Null for a public Direct plan."
+        }
+      },
+      "required": [
+        "planCode",
+        "planName",
+        "kind",
+        "visibility"
+      ]
+    },
+    "billing.BrandUsageLineDto": {
+      "type": "object",
+      "properties": {
+        "organizationId": {
+          "type": "string",
+          "format": "uuid",
+          "example": "3f6b2c1e-8a4d-4e7b-9c2a-5d1e7f0a9b34",
+          "description": "The business, one of the caller’s own sub-organizations."
+        },
+        "plans": {
+          "example": [
+            {
+              "planCode": "plan_growth",
+              "planName": "Growth",
+              "days": 31
+            }
+          ],
+          "description": "Each plan the business held in the window, with its days.",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/billing.PlanDaysDto"
+          }
+        },
+        "activeDays": {
+          "type": "number",
+          "example": 31,
+          "description": "The whole UTC days in the window the business held any plan."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "suspended",
+            "released"
+          ],
+          "example": "active",
+          "description": "The business’s grant now: `active`, `suspended` or `released`."
+        }
+      },
+      "required": [
+        "organizationId",
+        "plans",
+        "activeDays",
+        "status"
+      ]
+    },
+    "billing.BrandUsageReportDto": {
+      "type": "object",
+      "properties": {
+        "ownerOrganizationId": {
+          "type": "string",
+          "format": "uuid",
+          "example": "9a1c4e2b-6d3f-4b8a-a7e5-2c0d9f1b3e68",
+          "description": "The organization that owns the brand."
+        },
+        "from": {
+          "type": "string",
+          "format": "date-time",
+          "example": "2026-12-01T00:00:00.000Z",
+          "description": "The start of the window counted."
+        },
+        "to": {
+          "type": "string",
+          "format": "date-time",
+          "example": "2027-01-01T00:00:00.000Z",
+          "description": "The end of the window counted, capped at the time of the call."
+        },
+        "businesses": {
+          "example": [
+            {
+              "organizationId": "3f6b2c1e-8a4d-4e7b-9c2a-5d1e7f0a9b34",
+              "plans": [
+                {
+                  "planCode": "plan_growth",
+                  "planName": "Growth",
+                  "days": 31
+                }
+              ],
+              "activeDays": 31,
+              "status": "active"
+            }
+          ],
+          "description": "One line per business of the brand, with the days it held each plan.",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/billing.BrandUsageLineDto"
+          }
+        },
+        "totals": {
+          "example": {
+            "businesses": 1,
+            "activeDays": 31,
+            "byPlan": [
+              {
+                "planCode": "plan_growth",
+                "planName": "Growth",
+                "days": 31
+              }
+            ]
+          },
+          "description": "The lines summed. Days, never money.",
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/billing.BrandUsageTotalsDto"
+            }
+          ]
+        }
+      },
+      "required": [
+        "ownerOrganizationId",
+        "from",
+        "to",
+        "businesses",
+        "totals"
+      ]
+    },
+    "billing.BrandUsageTotalsDto": {
+      "type": "object",
+      "properties": {
+        "businesses": {
+          "type": "number",
+          "example": 1,
+          "description": "The businesses in the report."
+        },
+        "activeDays": {
+          "type": "number",
+          "example": 31,
+          "description": "The active days of every business, summed."
+        },
+        "byPlan": {
+          "example": [
+            {
+              "planCode": "plan_growth",
+              "planName": "Growth",
+              "days": 31
+            }
+          ],
+          "description": "Each plan’s days over every business, summed.",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/billing.PlanDaysDto"
+          }
+        }
+      },
+      "required": [
+        "businesses",
+        "activeDays",
+        "byPlan"
       ]
     },
     "billing.BuyerCreditDto": {
@@ -15330,7 +16046,9 @@
           "type": "string",
           "enum": [
             "monthly",
-            "yearly"
+            "yearly",
+            "quarterly",
+            "half_yearly"
           ]
         },
         "priceMinor": {
@@ -17029,7 +17747,9 @@
           "type": "string",
           "enum": [
             "monthly",
-            "yearly"
+            "yearly",
+            "quarterly",
+            "half_yearly"
           ]
         },
         "toPlanCode": {
@@ -17043,7 +17763,9 @@
           "type": "string",
           "enum": [
             "monthly",
-            "yearly"
+            "yearly",
+            "quarterly",
+            "half_yearly"
           ]
         },
         "currency": {
@@ -17130,7 +17852,9 @@
           "type": "string",
           "enum": [
             "monthly",
-            "yearly"
+            "yearly",
+            "quarterly",
+            "half_yearly"
           ]
         },
         "amountMinor": {
@@ -17292,7 +18016,9 @@
           "type": "string",
           "enum": [
             "monthly",
-            "yearly"
+            "yearly",
+            "quarterly",
+            "half_yearly"
           ]
         },
         "recurringAmountMinor": {
@@ -17318,6 +18044,31 @@
         "recurringAmountMinor",
         "currency",
         "monthlyCredits"
+      ]
+    },
+    "billing.PlanDaysDto": {
+      "type": "object",
+      "properties": {
+        "planCode": {
+          "type": "string",
+          "example": "plan_growth",
+          "description": "The code of a plan the caller granted."
+        },
+        "planName": {
+          "type": "string",
+          "example": "Growth",
+          "description": "The plan’s name today."
+        },
+        "days": {
+          "type": "number",
+          "example": 31,
+          "description": "The whole UTC days in the window the plan was held; a day counts for every plan held in it."
+        }
+      },
+      "required": [
+        "planCode",
+        "planName",
+        "days"
       ]
     },
     "billing.PlanLimitsDto": {
@@ -17443,6 +18194,19 @@
         "creditsRemaining",
         "periodStart",
         "periodEnd"
+      ]
+    },
+    "billing.SetBrandPlanDto": {
+      "type": "object",
+      "properties": {
+        "planCode": {
+          "type": "string",
+          "example": "plan_growth",
+          "description": "The plan the business has from now: a public Direct plan, or one of the caller’s own active plans (`brand_` codes)."
+        }
+      },
+      "required": [
+        "planCode"
       ]
     },
     "billing.SettlementAccountDto": {
@@ -17933,7 +18697,9 @@
           "type": "string",
           "enum": [
             "monthly",
-            "yearly"
+            "yearly",
+            "quarterly",
+            "half_yearly"
           ]
         },
         "status": {
@@ -19023,7 +19789,7 @@
         "tinUsable": {
           "type": "boolean",
           "example": true,
-          "description": "Whether the buyer’s TIN can go on a document. False when it fails the jurisdiction’s format rule or the TIN check found no such taxpayer: invoices to this buyer are then issued as B2C with no buyer TIN."
+          "description": "Whether the buyer’s TIN can go on a document. False when it fails the jurisdiction’s format rule or the TIN check found no such taxpayer: invoices to this buyer are then refused before submission until it is corrected (R259)."
         },
         "tinProblem": {
           "type": "string",
@@ -19034,6 +19800,20 @@
           "nullable": true,
           "example": null,
           "description": "Why `tinUsable` is false: `format` (the TIN breaks the jurisdiction’s format rule) or `not_found` (the TIN check found no such taxpayer); null when it is true."
+        },
+        "exportConfirmedAt": {
+          "type": "string",
+          "format": "date-time",
+          "nullable": true,
+          "example": null,
+          "description": "R260: when the seller confirmed this export customer (a `foreign` tax id) neither supplies taxable goods or services in Nigeria nor earns income from Nigeria; null when not confirmed. A live B2B invoice to a buyer with a foreign tax id needs it."
+        },
+        "rcConfirmedAt": {
+          "type": "string",
+          "format": "date-time",
+          "nullable": true,
+          "example": null,
+          "description": "R261: when the seller confirmed this CAC registration number (an `rn` tax id) is the buyer's and is correct; null when not confirmed. A live B2B invoice to a buyer with an RC number needs it."
         },
         "archivedAt": {
           "type": "string",
@@ -19074,6 +19854,8 @@
         "nrsReachability",
         "tinUsable",
         "tinProblem",
+        "exportConfirmedAt",
+        "rcConfirmedAt",
         "archivedAt",
         "createdAt",
         "updatedAt"
@@ -19757,6 +20539,16 @@
           "example": "tin",
           "description": "Defaults to `tin` when a taxId is sent; `none` when there is none."
         },
+        "exportConfirmed": {
+          "type": "boolean",
+          "example": true,
+          "description": "R260, with a `foreign` tax id only: the seller confirms this export customer neither supplies taxable goods or services in Nigeria nor earns income from Nigeria, the condition on which NRS takes a foreign tax id. A live B2B invoice to a buyer with a foreign tax id needs it (else 409 `BIZ204`). `true` with another tax id type is 400 `VAL001`."
+        },
+        "rcConfirmed": {
+          "type": "boolean",
+          "example": true,
+          "description": "R261, with a CAC registration number (`rn`) only: `true` confirms the seller checked the number is this buyer's and is correct (NRS holds the issuer responsible for it); `false` withdraws it. A live B2B invoice to a buyer with an RC number needs it (else 409 `BIZ204`). A changed tax identity clears it unless `true` is sent with it; `true` with another tax id type is 400 `VAL001`."
+        },
         "email": {
           "type": "string",
           "maxLength": 320,
@@ -19985,8 +20777,8 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 500,
-          "example": "Machinery",
-          "description": "The product category a line built from the item carries to the tax authority (the HS or service code’s description); never blank."
+          "example": "Automatic data processing machines",
+          "description": "The product category a line built from the item carries to the tax authority: the HS or service code’s description; never blank. Optional when the code is on the tax authority’s list for the item’s type (`GET /i/v1/invoices/hsn-codes` for goods, `GET /i/v1/invoices/resources/services-codes` for services): the item then takes that list’s own description of that exact code. Without it, a code that is not on the list is refused (422 `VAL001`); while the list is not yet held, it is required."
         },
         "unitCode": {
           "type": "string",
@@ -20024,7 +20816,6 @@
       "required": [
         "name",
         "itemType",
-        "productCategory",
         "unitCode",
         "unitPriceMinor",
         "currency",
@@ -22013,22 +22804,22 @@
         "hsnCode": {
           "type": "string",
           "example": "1006.30",
-          "description": "HS code (goods)."
+          "description": "HS code (goods), exactly as the tax authority’s HS list writes it (`GET /i/v1/invoices/hsn-codes`)."
         },
         "productCategory": {
           "type": "string",
-          "description": "The HS description (goods).",
+          "description": "The HS code’s description (goods). Optional when `hsnCode` is on the tax authority’s HS list: the line then carries that list’s own description of that exact code, unchanged. Without it, an `hsnCode` that is not on the list is refused (422 `VAL001` naming the code); while the list is not yet held, a line without it is saved and the category is still needed before the invoice is finalised. A category you send is kept as sent.",
           "maxLength": 500,
           "example": "Semi-milled or wholly milled rice"
         },
         "isicCode": {
           "type": "string",
           "example": "0112",
-          "description": "ISIC code (services); stored as the service code."
+          "description": "ISIC code (services); stored as the service code. Exactly as the tax authority’s services list writes it (`GET /i/v1/invoices/resources/services-codes`)."
         },
         "serviceCategory": {
           "type": "string",
-          "description": "The ISIC description (services). Stored as the line’s product category; send it or productCategory, not both.",
+          "description": "The ISIC description (services). Stored as the line’s product category; send it or productCategory, not both. Optional when `isicCode` is on the tax authority’s services list, as for `productCategory` and `hsnCode`: the line then carries that list’s own description of that exact code.",
           "maxLength": 500,
           "example": "Growing of rice"
         },
@@ -25915,6 +26706,16 @@
           "example": "tin",
           "description": "The tax id’s type. A new `taxId` sent without it keeps the buyer’s current type (`tin` when it had none); `none` goes with `taxId: null`."
         },
+        "exportConfirmed": {
+          "type": "boolean",
+          "example": true,
+          "description": "R260, with a `foreign` tax id only: `true` confirms this export customer neither supplies taxable goods or services in Nigeria nor earns income from Nigeria; `false` withdraws it. A changed tax identity clears the confirmation unless `true` is sent with it."
+        },
+        "rcConfirmed": {
+          "type": "boolean",
+          "example": true,
+          "description": "R261, with a CAC registration number (`rn`) only: `true` confirms the seller checked the number is this buyer's and is correct (NRS holds the issuer responsible for it); `false` withdraws it. A live B2B invoice to a buyer with an RC number needs it (else 409 `BIZ204`). A changed tax identity clears it unless `true` is sent with it; `true` with another tax id type is 400 `VAL001`."
+        },
         "email": {
           "type": "string",
           "maxLength": 320,
@@ -26135,7 +26936,7 @@
           "minLength": 1,
           "maxLength": 500,
           "example": "Computer programming activities",
-          "description": "The product category a line built from the item carries; it can be changed, not cleared."
+          "description": "The product category a line built from the item carries; it can be changed, not cleared. When the body changes the item’s code and sends no productCategory, the category becomes the tax authority’s own description of the new code, as on create (a new code not on the list is refused, 422 `VAL001`)."
         },
         "unitCode": {
           "type": "string",
@@ -26357,22 +27158,22 @@
         "hsnCode": {
           "type": "string",
           "example": "1006.30",
-          "description": "HS code (goods)."
+          "description": "HS code (goods), exactly as the tax authority’s HS list writes it (`GET /i/v1/invoices/hsn-codes`)."
         },
         "productCategory": {
           "type": "string",
-          "description": "The HS description (goods).",
+          "description": "The HS code’s description (goods). Optional when `hsnCode` is on the tax authority’s HS list: the line then carries that list’s own description of that exact code, unchanged. Without it, an `hsnCode` that is not on the list is refused (422 `VAL001` naming the code); while the list is not yet held, a line without it is saved and the category is still needed before the invoice is finalised. A category you send is kept as sent.",
           "maxLength": 500,
           "example": "Semi-milled or wholly milled rice"
         },
         "isicCode": {
           "type": "string",
           "example": "0112",
-          "description": "ISIC code (services); stored as the service code."
+          "description": "ISIC code (services); stored as the service code. Exactly as the tax authority’s services list writes it (`GET /i/v1/invoices/resources/services-codes`)."
         },
         "serviceCategory": {
           "type": "string",
-          "description": "The ISIC description (services). Stored as the line’s product category; send it or productCategory, not both.",
+          "description": "The ISIC description (services). Stored as the line’s product category; send it or productCategory, not both. Optional when `isicCode` is on the tax authority’s services list, as for `productCategory` and `hsnCode`: the line then carries that list’s own description of that exact code.",
           "maxLength": 500,
           "example": "Growing of rice"
         },
