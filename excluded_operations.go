@@ -24,4 +24,11 @@ var ExcludedOperations = []ExcludedOperation{
 	{Method: "GET", Path: "/p/v1/accounts/current/transactions/{id}", Reason: "Payments is not live in production yet (owner, 3 Nov 2026): a method joins with its launch."},
 	{Method: "GET", Path: "/p/v1/transfers", Reason: "Payments is not live in production yet (owner, 3 Nov 2026): a method joins with its launch."},
 	{Method: "GET", Path: "/p/v1/transfers/{id}", Reason: "Payments is not live in production yet (owner, 3 Nov 2026): a method joins with its launch."},
+	{Method: "GET", Path: "/b/v1/brand/businesses", Reason: "White-label brand API (owner, 8 Dec 2026): a brands module joins in the next release; this one ships the buyer confirmations first."},
+	{Method: "GET", Path: "/b/v1/brand/businesses/{organizationId}", Reason: "White-label brand API (owner, 8 Dec 2026): a brands module joins in the next release; this one ships the buyer confirmations first."},
+	{Method: "PUT", Path: "/b/v1/brand/businesses/{organizationId}/plan", Reason: "White-label brand API (owner, 8 Dec 2026): a brands module joins in the next release; this one ships the buyer confirmations first."},
+	{Method: "POST", Path: "/b/v1/brand/businesses/{organizationId}/suspend", Reason: "White-label brand API (owner, 8 Dec 2026): a brands module joins in the next release; this one ships the buyer confirmations first."},
+	{Method: "POST", Path: "/b/v1/brand/businesses/{organizationId}/release", Reason: "White-label brand API (owner, 8 Dec 2026): a brands module joins in the next release; this one ships the buyer confirmations first."},
+	{Method: "GET", Path: "/b/v1/brand/plans", Reason: "White-label brand API (owner, 8 Dec 2026): a brands module joins in the next release; this one ships the buyer confirmations first."},
+	{Method: "GET", Path: "/b/v1/brand/usage", Reason: "White-label brand API (owner, 8 Dec 2026): a brands module joins in the next release; this one ships the buyer confirmations first."},
 }

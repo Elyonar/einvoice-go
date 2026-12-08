@@ -1,6 +1,6 @@
 {
   "sdkVersion": "0.2.3",
-  "generatedFrom": "b4f8a9d",
+  "generatedFrom": "a599250",
   "install": "go get github.com/elyonar/einvoice-go",
   "quickStart": "package main\n\nimport (\n\t\"context\"\n\t\"encoding/json\"\n\t\"fmt\"\n\t\"log\"\n\t\"os\"\n\n\t\"github.com/elyonar/einvoice-go\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tyona, err := einvoice.New(os.Getenv(\"YONA_API_KEY\"))\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\tfmt.Println(yona.Mode()) // \"sandbox\" for sk_test_, \"live\" for sk_live_\n\n\treadiness, err := yona.Organization.GetReadiness(ctx)\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\tout, _ := json.MarshalIndent(readiness, \"\", \"  \")\n\tfmt.Println(string(out))\n}",
   "recipes": [
@@ -37,8 +37,8 @@
           "id": "create-item",
           "title": "Create an item",
           "text": "Save what you sell once and reuse it on every invoice. Amounts are integer minor units (kobo for NGN), sent as strings.",
-          "sdk": "\titem, err := yona.Items.Create(ctx, &einvoice.CreateItemBody{\n\t\tName:            \"Laptop \" + ref,\n\t\tItemType:        einvoice.CreateItemDtoItemTypeGoods,\n\t\tHSNCode:         einvoice.Ptr(hsnCode),\n\t\tProductCategory: \"Machinery\",\n\t\tUnitCode:        \"EA\",\n\t\tUnitPriceMinor:  \"150000000\",\n\t\tCurrency:        \"NGN\",\n\t\tTaxCategory:     \"STANDARD_VAT\",\n\t\tSKU:             einvoice.Ptr(\"LAPTOP-\" + ref),\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\tfmt.Println(\"item\", item.ID)",
-          "curl": "curl -X POST \"https://gp.useyona.com/i/v1/items\" \\\n  -H \"Authorization: Bearer $YONA_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n  \"name\": \"Consulting hour\",\n  \"itemType\": \"service\",\n  \"productCategory\": \"Machinery\",\n  \"unitCode\": \"EA\",\n  \"unitPriceMinor\": \"150050\",\n  \"currency\": \"NGN\",\n  \"taxCategory\": \"STANDARD_VAT\"\n}'",
+          "sdk": "\titem, err := yona.Items.Create(ctx, &einvoice.CreateItemBody{\n\t\tName:            \"Laptop \" + ref,\n\t\tItemType:        einvoice.CreateItemDtoItemTypeGoods,\n\t\tHSNCode:         einvoice.Ptr(hsnCode),\n\t\tProductCategory: einvoice.Ptr(\"Machinery\"),\n\t\tUnitCode:        \"EA\",\n\t\tUnitPriceMinor:  \"150000000\",\n\t\tCurrency:        \"NGN\",\n\t\tTaxCategory:     \"STANDARD_VAT\",\n\t\tSKU:             einvoice.Ptr(\"LAPTOP-\" + ref),\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\tfmt.Println(\"item\", item.ID)",
+          "curl": "curl -X POST \"https://gp.useyona.com/i/v1/items\" \\\n  -H \"Authorization: Bearer $YONA_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n  \"name\": \"Consulting hour\",\n  \"itemType\": \"service\",\n  \"unitCode\": \"EA\",\n  \"unitPriceMinor\": \"150050\",\n  \"currency\": \"NGN\",\n  \"taxCategory\": \"STANDARD_VAT\"\n}'",
           "operationId": "createItem"
         },
         {

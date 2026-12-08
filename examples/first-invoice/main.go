@@ -72,7 +72,7 @@ func main() {
 		Name:            "Laptop " + ref,
 		ItemType:        einvoice.CreateItemDtoItemTypeGoods,
 		HSNCode:         einvoice.Ptr(hsnCode),
-		ProductCategory: "Machinery",
+		ProductCategory: einvoice.Ptr("Machinery"),
 		UnitCode:        "EA",
 		UnitPriceMinor:  "150000000",
 		Currency:        "NGN",
