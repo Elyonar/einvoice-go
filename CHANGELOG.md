@@ -3,6 +3,32 @@
 All notable changes to this project will be documented in this file. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 0.2.4 (2026-12-08)
+
+In line with `@useyona/einvoice-js` 0.9.5: the 158 operations an API key may call, 20 documented
+exclusions. No method is removed or renamed.
+
+### Breaking
+
+- `CreateItemDto.ProductCategory` is now `*string`, because the API makes the category optional when
+  the HS code is on the tax authority's list. Write `ProductCategory: einvoice.Ptr("Machinery")`, or
+  leave it out. Nothing else changes in what is sent.
+
+### Added
+
+- Buyers: `CreateBuyerDto` and `UpdateBuyerDto` take `ExportConfirmed` and `RcConfirmed`;
+  `BuyerViewDto` carries `ExportConfirmedAt` and `RcConfirmedAt`. Since 8 December 2026 the API saves
+  a buyer with a foreign tax id only with `ExportConfirmed: einvoice.Ptr(true)`, and one with a CAC
+  registration number (tax id type `rn`) only with `RcConfirmed: einvoice.Ptr(true)`, on create and on
+  an update that sets or changes such a tax id. Upgrade if you create such buyers.
+- `CreateSubOrganizationBody` takes `FirstPerson` and `TaxID`, which the API accepts from a
+  white-label brand owner's key.
+
+### Changed
+
+- Item and invoice line types carry the API's longer descriptions of the HS and ISIC code fields.
+- The seven white-label brand operations are listed as excluded until a brands module joins.
+
 ## 0.2.3 (2026-11-21)
 
 In line with `@useyona/einvoice-js` 0.9.3 (the Yona API as of 21 Nov 2026): the 151 operations an
